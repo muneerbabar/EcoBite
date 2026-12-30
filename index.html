@@ -1292,15 +1292,8 @@ window.ENG = (function () {
   function globeHero(haze) {
     var v = h("video", { poster: window.GLOBE_IMG, loop: "", playsinline: "", preload: "auto", "aria-label": "Animated globe: a living island of forest, city and wildlife above a coral ocean", src: "globe.mp4" });
     v.muted = true; v.setAttribute("muted", "");
-    var btn = h("button", { class: "gplay", type: "button", "aria-label": "Play globe animation" }, "\u25b6 Play");
-    function sync() { btn.textContent = v.paused ? "\u25b6 Play" : "\u275a\u275a Pause"; btn.setAttribute("aria-label", v.paused ? "Play globe animation" : "Pause globe animation"); }
-    btn.addEventListener("click", function () { if (v.paused) { var q = v.play(); if (q && q.catch) q.catch(function () {}); } else v.pause(); });
-    v.addEventListener("play", sync); v.addEventListener("pause", sync);
-    v.addEventListener("error", function () { btn.style.display = "none"; });
-    var still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!still) { v.autoplay = true; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {}); }
-    sync();
-    return h("div", { class: "globe", style: gfilter(haze) }, v, btn);
+    v.autoplay = true; var pl = v.play(); if (pl && pl.catch) pl.catch(function () {});
+    return h("div", { class: "globe", style: gfilter(haze) }, v);
   }
   function miniGlobe(haze) { return '<img class="mini" alt="Globe health indicator" src="' + window.GLOBE_IMG + '" style="' + gfilter(haze) + '">'; }
 
